@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reflex Quiz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reflex-game">
+  <div class="page">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Dark Patterns Education Hub</div>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span>Home</span></a>
+          <a class="nav-link" href="basics.html"><span>Basics</span></a>
+          <a class="nav-link" href="impact.html"><span>Types</span></a>
+          <a class="nav-link active" href="reflex-game.html"><span>Reflex Quiz</span></a>
+          <a class="nav-link" href="spot-pattern.html"><span>Spotting Patterns</span></a>
+        </nav>
+      </header>
+
+      <section class="page-hero">
+        <p class="eyebrow">Speed Challenge</p>
+        <h1>Reflex Quiz</h1>
+        <p>Quickly identify how to decline cookies, avoid unwanted permissions, or refuse manipulative options. You will be scored based on accuracy and how long it takes.</p>
+      </section>
+
+      <section class="quiz-shell reflex-game-shell reveal" aria-labelledby="reflex-game-title">
+        <div class="reflex-game-header">
+          <div>
+            <p class="eyebrow">Interactive Game</p>
+            <h2 id="reflex-game-title">Beat the dark pattern!</h2>
+            <p class="quiz-note">Each round shows a short scenario. You must read through the options and pick the option that gets you out of it, such as cancelling subscriptions.</p>
+          </div>
+          <button type="button" class="button button-primary" id="reflex-start">Start game</button>
+        </div>
+
+        <div class="reflex-hud" aria-label="Game status">
+          <div><span>Score</span><strong id="reflex-score">0</strong></div>
+          <div><span>Round</span><strong id="reflex-round">0/0</strong></div>
+          <div><span>Mistakes</span><strong id="reflex-mistakes">0</strong></div>
+          <div><span>Streak</span><strong id="reflex-streak">0</strong></div>
+        </div>
+
+        <div class="reflex-combo" aria-label="Combo meter">
+          <div>
+            <span>Combo meter</span>
+            <strong id="reflex-combo-text">Build a streak</strong>
+          </div>
+          <div class="reflex-combo-track" aria-hidden="true">
+            <div id="reflex-combo-fill"></div>
+          </div>
+        </div>
+
+        <div class="reflex-timer" aria-hidden="true">
+          <div id="reflex-timer-fill"></div>
+        </div>
+
+        <div id="reflex-feedback" class="reflex-feedback" role="status" aria-live="polite">Press start when you are ready.</div>
+
+        <div id="reflex-root" class="reflex-root" aria-live="polite">
+          <div class="reflex-start-panel">
+            <h3>How scoring works</h3>
+            <p>Correct choices earn points. Faster answers may earn you more. A mistake ends the current round, explains the safer choice, reduces your score, and resets your streak. Try to aim high!</p>
+            <div class="reflex-score-guide">
+              <span>+100 correct</span>
+              <span>+0-100 speed</span>
+              <span>+25 streak</span>
+              <span>-90 mistake</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Round feedback popup. It explains the chosen answer whether right or wrong. -->
+      <dialog class="reflex-round-modal" id="reflex-round-modal" aria-labelledby="reflex-round-title">
+        <div class="reflex-round-panel">
+          <img class="reflex-round-icon" id="reflex-round-icon" src="images/correct-tick.svg" alt="Round result marker">
+          <div class="reflex-round-points" id="reflex-round-points">+0 points</div>
+          <p class="eyebrow" id="reflex-round-kicker">Pattern type</p>
+          <h2 id="reflex-round-title">Round feedback</h2>
+          <p id="reflex-round-copy">The explanation for this round will appear here.</p>
+          <button type="button" class="button button-primary" id="reflex-round-continue">Continue</button>
+        </div>
+      </dialog>
+
+      <!-- End-of-game popup. reflex-game.js fills these values when the final round ends -->
+      <dialog class="reflex-results-modal" id="reflex-results-modal" aria-labelledby="reflex-results-title">
+        <div class="reflex-results-panel">
+          <button type="button" class="reflex-results-close" id="reflex-results-close" aria-label="Close results">&times;</button>
+          <p class="eyebrow">Quiz complete</p>
+          <h2 id="reflex-results-title">Your results</h2>
+          <div class="reflex-results-badge" id="reflex-results-badge">Pattern Spotter</div>
+          <p id="reflex-results-message">Results will appear here when the quiz finishes.</p>
+
+          <div class="reflex-results-grid" aria-label="Reflex Quiz result summary">
+            <div>
+              <span>Score</span>
+              <strong id="reflex-results-score">0</strong>
+            </div>
+            <div>
+              <span>Accuracy</span>
+              <strong id="reflex-results-accuracy">0%</strong>
+            </div>
+            <div>
+              <span>Mistakes</span>
+              <strong id="reflex-results-mistakes">0</strong>
+            </div>
+            <div>
+              <span>Average time</span>
+              <strong id="reflex-results-speed">0s</strong>
+            </div>
+          </div>
+
+          <div class="reflex-results-actions">
+            <button type="button" class="button button-secondary" id="reflex-results-dismiss">Close</button>
+            <button type="button" class="button button-primary" id="reflex-results-replay">Play again</button>
+          </div>
+        </div>
+      </dialog>
+
+      <section class="article-next-panel reveal" aria-label="Suggested next step">
+        <div>
+          <h2>Suggested next step</h2>
+          <p>Test your ability to be able to spot the different types of dark patterns.</p>
+        </div>
+        <a class="button button-primary" href="spot-pattern.html">Open Spotting Patterns</a>
+      </section>
+
+      <section class="progress-tracker reveal" aria-label="Learning progress">
+        <p class="progress-title">Visited sections</p>
+        <div class="progress-steps">
+          <a class="progress-step" data-step="index" href="index.html"><span class="step-number">1</span>Start</a>
+          <a class="progress-step" data-step="basics" href="basics.html"><span class="step-number">2</span>Basics</a>
+          <a class="progress-step" data-step="impact" href="impact.html"><span class="step-number">3</span>Types</a>
+          <a class="progress-step" data-step="reflex-game" href="reflex-game.html"><span class="step-number">4</span>Reflex Quiz</a>
+          <a class="progress-step" data-step="spot-pattern" href="spot-pattern.html"><span class="step-number">5</span>Spotting Patterns</a>
+        </div>
+        <button type="button" class="reset-progress" aria-label="Reset visited section progress">Reset progress</button>
+      </section>
+
+      <footer class="footer-panel">
+        <div class="footer-panel-inner">
+          <span>23014444</span>
+          <span>Exploring Dark Patterns</span>
+          <span>Keele University</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="js/site.js"></script>
+  <script src="js/reflex-game.js"></script>
+</body>
+</html>

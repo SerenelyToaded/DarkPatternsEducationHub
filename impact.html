@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Types of Dark Patterns</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-page="impact">
+  <div class="page">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Dark Patterns Education Hub</div>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span>Home</span></a>
+          <a class="nav-link" href="basics.html"><span>Basics</span></a>
+          <a class="nav-link active" href="impact.html"><span>Types</span></a>
+          <a class="nav-link" href="reflex-game.html"><span>Reflex Quiz</span></a>
+          <a class="nav-link" href="spot-pattern.html"><span>Spotting Patterns</span></a>
+        </nav>
+      </header>
+
+      <section class="page-hero">
+        <p class="eyebrow">Pattern guide</p>
+        <h1>Types of Dark Patterns</h1>
+        <p>Dark Patterns can manipulate the user in different ways. </p>
+      </section>
+
+      <section class="section impact-video-panel reveal" aria-labelledby="impact-video-title">
+        <div class="responsive-video impact-video-embed">
+          <iframe src="https://www.youtube.com/embed/5yj1GH111Xc" title="Short overview of dark pattern types"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="eyebrow">Video covering Dark Pattern Types</p>
+        <h2 id="impact-video-title">What are Dark Patterns in UX? Plus Examples! (by PlaybookUX)</h2>
+        <p>This video by YouTube channel PlaybookUX introduces Dark Patterns whilst also providing some real examples.
+        </p>
+        <p>Below, you can click on the cards to view more information on these design techniques and how to best spot
+          them in practice.</p>
+      </section>
+
+      <!-- Each pattern card opens the shared explanation dialog below. -->
+      <section class="content-grid-3 impact-cards" aria-label="Different types of dark patterns">
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="misdirection">
+          <h3>Misdirection</h3>
+          <p>Making use of the interface to mislead users and guide their attention elsewhere. </p>
+        </button>
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="hidden-costs">
+          <h3>Hidden Costs</h3>
+          <p>Extra fees, delivery charges, or required add-ons are added late into the checkout, when users have invested significant time into the purchase.</p>
+        </button>
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="subscription-traps">
+          <h3>Subscription Traps</h3>
+          <p>Signing up is quick, but cancelling is harder. Often done through unclear steps, vague wording and unneccesary extra procedures.</p>
+        </button>
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="forced-action">
+          <h3>Forced Action</h3>
+          <p>The interface pressures users to do something (like creating an account) in order to get to the desired action.</p>
+        </button>
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="cookie-obstruction">
+          <h3>Cookie Consent / Obstruction</h3>
+          <p>Cookie banners and privacy controls can make accepting easy while refusing this tracking is far harder.</p>
+        </button>
+        <button class="panel-card pattern-card reveal" type="button" data-pattern="comparison-prevention">
+          <h3>Comparison Prevention</h3>
+          <p>Information is presented in inconsistent formats, hidden bundles, or awkward layouts which makes direct comparisons harder </p>
+        </button>
+      </section>
+
+      <!-- Reusable modal. site.js fills this with the selected card's details  -->
+      <dialog class="pattern-modal" aria-labelledby="pattern-modal-title">
+        <div class="pattern-modal-panel">
+          <button class="pattern-modal-close" type="button" aria-label="Close dark pattern explanation">&times;</button>
+          <p class="eyebrow" id="pattern-modal-kicker">Dark pattern type</p>
+          <h2 id="pattern-modal-title"></h2>
+          <p id="pattern-modal-summary"></p>
+          <figure class="pattern-modal-media">
+            <img id="pattern-modal-image" src="images/PLACEHOLDERIMAGE.jpg" alt="">
+            <figcaption id="pattern-modal-caption"></figcaption>
+          </figure>
+          <div class="pattern-modal-detail">
+            <h3>How it works</h3>
+            <p id="pattern-modal-detail"></p>
+          </div>
+          <div class="pattern-modal-detail">
+            <h3>What to look for</h3>
+            <p id="pattern-modal-example"></p>
+          </div>
+        </div>
+      </dialog>
+
+      <section class="article-next-panel reveal" aria-label="Suggested next step">
+        <div>
+          <h2>Suggested next step</h2>
+          <p>Are you able to recognise the option to escape under pressure? Try the Reflex quiz and see if you can escape whilst avoiding dark pattern interface traps.</p>
+        </div>
+        <a class="button button-primary" href="reflex-game.html">Open Reflex Quiz</a>
+      </section>
+
+      <section class="progress-tracker reveal" aria-label="Learning progress">
+        <p class="progress-title">Visited sections</p>
+        <div class="progress-steps">
+          <a class="progress-step" data-step="index" href="index.html"><span class="step-number">1</span>Start</a>
+          <a class="progress-step" data-step="basics" href="basics.html"><span class="step-number">2</span>Basics</a>
+          <a class="progress-step" data-step="impact" href="impact.html"><span class="step-number">3</span>Types</a>
+          <a class="progress-step" data-step="reflex-game" href="reflex-game.html"><span
+              class="step-number">4</span>Reflex Quiz</a>
+          <a class="progress-step" data-step="spot-pattern" href="spot-pattern.html"><span
+              class="step-number">5</span>Spotting Patterns</a>
+        </div>
+        <button type="button" class="reset-progress" aria-label="Reset visited section progress">Reset progress</button>
+      </section>
+
+      <footer class="footer-panel">
+        <div class="footer-panel-inner">
+          <span>23014444</span>
+          <span>Exploring Dark Patterns</span>
+          <span>Keele University</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="js/site.js"></script>
+</body>
+
+</html>

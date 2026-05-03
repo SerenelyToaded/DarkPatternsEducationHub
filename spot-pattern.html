@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotting Patterns</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="spot-pattern">
+  <div class="page">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Dark Patterns Education Hub</div>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span>Home</span></a>
+          <a class="nav-link" href="basics.html"><span>Basics</span></a>
+          <a class="nav-link" href="impact.html"><span>Types</span></a>
+          <a class="nav-link" href="reflex-game.html"><span>Reflex Quiz</span></a>
+          <a class="nav-link active" href="spot-pattern.html"><span>Spotting Patterns</span></a>
+        </nav>
+      </header>
+
+      <section class="page-hero">
+        <p class="eyebrow">Observation Game</p>
+        <h1>Spotting Patterns</h1>
+        <p>Look at one interface example at a time and choose which dark pattern it demonstrates.</p>
+      </section>
+
+      <section class="quiz-shell spot-game-shell reveal" aria-labelledby="spot-game-title">
+        <div class="spot-game-header">
+          <div>
+            <p class="eyebrow">Image Challenge</p>
+            <h2 id="spot-game-title">Name the dark pattern</h2>
+            <p class="quiz-note">Study the image, then choose the pattern type from four possible answers.</p>
+          </div>
+          <div class="spot-game-counter" aria-live="polite">
+            <span>Progress</span>
+            <strong id="spot-counter">1/6</strong>
+          </div>
+        </div>
+
+        <div id="spot-root" class="spot-stage" aria-live="polite"></div>
+      </section>
+
+      <dialog class="spot-answer-modal" id="spot-answer-modal" aria-labelledby="spot-answer-title">
+        <div class="spot-answer-panel">
+          <button type="button" class="spot-answer-close" id="spot-answer-close"
+            aria-label="Close answer">&times;</button>
+          <img id="spot-answer-image" src="images/correct-tick.svg" alt="Answer result marker">
+          <p class="eyebrow">Answer explanation</p>
+          <h2 id="spot-answer-title"></h2>
+          <p id="spot-answer-copy"></p>
+        </div>
+      </dialog>
+
+      <section class="article-next-panel reveal" aria-label="Suggested next step">
+        <div>
+          <h2>Suggested next step</h2>
+          <p>When you have finished reviewing the examples, complete the final project questionnaire.</p>
+        </div>
+        <a class="button button-primary" href="https://forms.gle/vSRUo3rzXNgkAx6r7" target="_blank" rel="noopener">Open
+          final questionnaire</a>
+      </section>
+
+      <section class="progress-tracker reveal" aria-label="Learning progress">
+        <p class="progress-title">Visited sections</p>
+        <div class="progress-steps">
+          <a class="progress-step" data-step="index" href="index.html"><span class="step-number">1</span>Start</a>
+          <a class="progress-step" data-step="basics" href="basics.html"><span class="step-number">2</span>Basics</a>
+          <a class="progress-step" data-step="impact" href="impact.html"><span class="step-number">3</span>Types</a>
+          <a class="progress-step" data-step="reflex-game" href="reflex-game.html"><span
+              class="step-number">4</span>Reflex Quiz</a>
+          <a class="progress-step" data-step="spot-pattern" href="spot-pattern.html"><span
+              class="step-number">5</span>Spotting Patterns</a>
+        </div>
+        <button type="button" class="reset-progress" aria-label="Reset visited section progress">Reset progress</button>
+      </section>
+
+      <footer class="footer-panel">
+        <div class="footer-panel-inner">
+          <span>23014444</span>
+          <span>Exploring Dark Patterns</span>
+          <span>Keele University</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="js/site.js"></script>
+  <script src="js/spot-pattern-game.js"></script>
+</body>
+
+</html>
